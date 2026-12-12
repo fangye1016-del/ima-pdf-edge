@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地下载文件</title>
+<style>
+  :root{color-scheme:light dark;font:15px/1.55 system-ui;--surface:#fff;--line:#e2e7ef;--muted:#516174;--accent:#185d9e}
+  body{margin:0;background:#f4f7fb;color:#172634}
+  main{max-width:1080px;margin:0 auto;padding:42px 24px}
+  header,.tools,.pager{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  header{justify-content:space-between;margin-bottom:24px}
+  h1{margin:0 0 3px;font-size:27px;font-weight:650}
+  p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tools,.pager{padding:13px 16px}
+  .tools{border-bottom:1px solid var(--line)}
+  input,select,button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+  input{flex:1;min-width:160px}
+  button{cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  button:hover:not(:disabled){border-color:var(--accent)}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .file{border:0;background:none;padding:0;color:var(--accent);text-align:left;overflow-wrap:anywhere}
+  .file:hover{text-decoration:underline}
+  .scroll{overflow:auto}
+  table{width:100%;border-collapse:collapse;text-align:left;min-width:620px}
+  th,td{padding:10px 16px;border-bottom:1px solid var(--line)}
+  th{font-weight:600;color:var(--muted)}
+  td:not(:first-child){white-space:nowrap}
+  .muted{color:var(--muted)}
+  .pager{justify-content:space-between}
+  .pager div{display:flex;gap:6px}
+  #feedback{padding:0 16px}
+  #feedback:not(:empty){padding-bottom:12px}
+  @media(prefers-color-scheme:dark){
+    :root{--surface:#1b252f;--line:#334252;--muted:#b2bdc9;--accent:#8bc6fa}
+    body{background:#141c24;color:#e8eef4}
+  }
+</style>
+<main>
+  <header>
+    <div><h1>本地下载文件</h1><p id="folder">正在读取下载目录…</p></div>
+    <button id="open-folder" type="button">打开下载目录</button>
+  </header>
+  <section class="panel" aria-label="下载文件列表">
+    <div class="tools">
+      <input id="search" type="search" aria-label="搜索文件名" placeholder="搜索文件名" maxlength="260">
+      <select id="type" aria-label="文件类型"><option value="">PDF 和 DOCX</option><option value="pdf">PDF</option><option value="docx">DOCX</option></select>
+      <select id="order" aria-label="排序"><option value="modified">最近修改</option><option value="name">按文件名</option></select>
+      <button id="refresh" type="button">刷新</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">文件名</th><th scope="col">大小</th><th scope="col">修改时间</th><th scope="col">操作</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="muted">正在读取下载目录…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <p id="count" role="status"></p>
+      <div><button id="previous" type="button" disabled>上一页</button><button id="next" type="button" disabled>下一页</button></div>
+    </div>
+    <p id="feedback" role="status"></p>
+  </section>
+</main>
+<script src="files.js"></script>
+</html>

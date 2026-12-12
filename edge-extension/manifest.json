@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "PDF 下载后存入 ima",
+  "version": "1.17.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu4o1NcWovJ7BwFas9LhRZXhO8bLjPWjrjdE1EeWcl3Qk1VHVAGgSbxfTO6EFkUi1vRZSY8C2mNZ8MzLfe0RrYyXDefAUtRJjl+ii7rxACAzIQkcw2uZL9pgY4WJk6XUqJPhtHFdEdJPAIF/tO40CCJ7aE/P0WZ+ouAmFxC0dHNSgrbneTbDk5zdc2WFpudK+07SVyuCAIupCyCfcS35cKQfL1S3/mHps++Ks339WqpkyqC3S7I3cbS/YNTzU8bOja05Oww98athso9mN6MhOVJXH/pYfuS+g4quYKMtk87KYn9+WFmBDTDqSEaQfXJYaZHpPO9cgH81sPjo2HMbNwwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {"16": "icons/pdf-idle-16.png", "32": "icons/pdf-idle-32.png"},
+    "default_title": "查看 PDF 下载和 ima 上传进度",
+    "default_popup": "progress.html"
+  },
+  "optional_host_permissions": ["https://*/*"],
+  "host_permissions": [
+    "https://link.springer.com/*",
+    "https://nature.com/*",
+    "https://www.nature.com/*",
+    "https://*.onlinelibrary.wiley.com/*",
+    "https://pubs.acs.org/*",
+    "https://rscj.silverchair-cdn.com/*"
+  ]
+}

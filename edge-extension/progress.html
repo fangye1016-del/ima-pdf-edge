@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>下载与上传</title>
+<style>
+body{width:330px;margin:0;padding:16px;font:14px/1.55 system-ui;color:#18202b;background:#f7f9fc}
+h1{font-size:17px;margin:0 0 10px}p{margin:0 0 10px;overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0}li{background:white;border:1px solid #e0e6ef;border-radius:8px;padding:8px 10px;margin-bottom:8px;overflow-wrap:anywhere}
+progress{width:100%;accent-color:#176cc2}button{padding:5px 12px;border:1px solid #bbc9db;border-radius:6px;background:white;color:#134d87;cursor:pointer}
+.cancel{float:right;padding:0 7px;margin-left:6px;font-size:17px;line-height:1.35}
+details{margin-bottom:10px}summary{cursor:pointer}form{margin-top:8px}form label{display:block;margin-bottom:6px}form input{display:block;width:100%;box-sizing:border-box}
+</style>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px">
+<h1>下载与上传</h1>
+<a href="files.html" target="_blank" rel="noopener">本地文件</a>
+</div>
+<p id="status" role="status">暂无任务。右键扩展图标或 PDF 链接可开始下载。</p>
+<p><button id="enable-site-detection" type="button" hidden>在此网站启用图标识别</button></p>
+<ul id="jobs"></ul>
+<p><label><input id="chinese-title" type="checkbox" disabled> 用论文中文题名保存 PDF</label></p>
+<p><label>翻译服务 <select id="translation-provider" disabled>
+<option value="baidu">百度翻译</option>
+<option value="azure">微软 Azure Translator</option>
+</select></label></p>
+<details id="baidu-settings"><summary>百度翻译设置</summary>
+<form id="baidu-credentials" autocomplete="off">
+<label>APP ID <input name="appid" inputmode="numeric" required maxlength="24"></label>
+<label>通用文本翻译密钥 <input name="key" type="password" required maxlength="128"></label>
+<button type="submit">保存并启用</button>
+</form></details>
+<details id="azure-settings" hidden><summary>微软翻译设置</summary>
+<form id="azure-credentials" autocomplete="off">
+<label>云环境 <select name="cloud"><option value="global">Azure 全球</option><option value="china">Azure 中国（世纪互联）</option></select></label>
+<label>资源区域 <input name="region" placeholder="如 eastus、chinanorth3，全球资源可留空" maxlength="32"></label>
+<label>Translator 密钥 <input name="key" type="password" required maxlength="128"></label>
+<button type="submit">保存并启用</button>
+</form></details>
+<p id="translation-status" role="status" hidden></p>
+<button id="retry" type="button" hidden>重试上传</button>
+<script src="progress.js"></script></html>
